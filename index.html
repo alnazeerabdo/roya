@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شركة رؤية التسويق العقاري</title>
+<meta name="description" content="شركة رؤية التسويق العقاري — وحدات سكنية وتجارية عالية الجودة في الرياض وجدة والمدينة المنورة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --ink:#0c2228;--ink-2:#123139;--ink-3:#1b4049;
+  --gold:#c9a66b;--gold-2:#b38d50;--gold-soft:#f3ead9;
+  --paper:#fbf9f5;--white:#fff;
+  --text:#1c2a2e;--muted:#5f6d71;--line:rgba(12,34,40,.10);
+  --r:20px;
+  --shadow:0 20px 50px -24px rgba(12,34,40,.35);
+  --font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sec:110px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--font);color:var(--text);background:var(--paper);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,92%);margin-inline:auto}
+h1,h2,h3,h4,h5{font-weight:700;line-height:1.45;color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--gold-2)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.sec{padding:var(--sec) 0}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head h2,.h2{font-size:clamp(26px,3.4vw,40px);margin:12px 0 14px}
+.sec-head p{color:var(--muted);font-size:clamp(15px,1.4vw,17px)}
+.center{text-align:center;margin-inline:auto}
+.center .eyebrow::after{content:"";width:28px;height:2px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.3s var(--ease);white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#d8b77f;transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink-3)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.topbar{background:var(--ink);color:rgba(255,255,255,.75);font-size:13.5px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:16px}
+.topbar .info{display:flex;gap:24px;align-items:center}
+.topbar .info span,.topbar .info a{display:inline-flex;align-items:center;gap:6px;transition:.25s}
+.topbar .info a:hover{color:var(--gold)}
+.topbar .info i{color:var(--gold)}
+.topbar .info .txt{direction:ltr}
+.socials{display:flex;gap:6px}
+.socials a{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:17px;transition:.25s}
+.socials a:hover{background:var(--gold);color:var(--ink)}
+
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.3s}
+.header.scrolled{box-shadow:0 10px 30px -18px rgba(12,34,40,.35)}
+.header .container{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px;transition:height .3s}
+.header.scrolled .container{height:70px}
+.logo img{height:52px;width:auto}
+.nav{display:flex;align-items:center;gap:2px}
+.nav>li{position:relative}
+.nav>li>a,.nav>li>button{display:flex;align-items:center;gap:4px;padding:10px 13px;border-radius:10px;font-weight:500;font-size:15px;color:var(--ink);transition:.2s;white-space:nowrap}
+.nav>li>a:hover,.nav>li>button:hover,.nav>li>a.active{color:var(--gold-2)}
+.nav>li>a.active{position:relative}
+.nav>li>a.active::after{content:"";position:absolute;bottom:2px;right:13px;left:13px;height:2px;background:var(--gold);border-radius:2px}
+.nav .ti-chevron-down{font-size:14px;transition:.25s}
+.dropdown{position:absolute;top:calc(100% + 10px);right:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s var(--ease)}
+.nav>li:hover .dropdown,.nav>li:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+.nav>li:hover .ti-chevron-down{transform:rotate(180deg)}
+.dropdown a{display:block;padding:9px 14px;border-radius:10px;font-size:14.5px;color:var(--text)}
+.dropdown a:hover{background:var(--gold-soft);color:var(--ink)}
+.mega{width:min(640px,90vw);right:50%;transform:translate(50%,8px);display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:20px}
+.nav>li:hover .mega,.nav>li:focus-within .mega{transform:translate(50%,0)}
+.mega h5{font-size:14px;color:var(--gold-2);padding:0 14px 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.mega .cols{display:grid;grid-template-columns:1fr 1fr}
+.burger{display:none;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);font-size:22px;place-items:center;color:var(--ink)}
+
+.drawer{position:fixed;inset:0;z-index:100;visibility:hidden}
+.drawer .shade{position:absolute;inset:0;background:rgba(12,34,40,.5);opacity:0;transition:.3s}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(360px,86%);background:#fff;padding:22px;overflow-y:auto;transform:translateX(100%);transition:.35s var(--ease)}
+.drawer.open{visibility:visible}
+.drawer.open .shade{opacity:1}
+.drawer.open .panel{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.drawer-top img{height:44px;width:auto}
+.drawer-top button{font-size:26px;color:var(--ink)}
+.m-nav>li{border-bottom:1px solid var(--line)}
+.m-nav>li>a,.m-nav>li>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 4px;font-weight:500;color:var(--ink)}
+.m-nav .ti-chevron-down{transition:.25s}
+.m-nav button.on .ti-chevron-down{transform:rotate(180deg)}
+.m-sub{display:none;padding:0 12px 12px}
+.m-sub.open{display:block}
+.m-sub a{display:block;padding:7px 4px;color:var(--muted);font-size:14.5px}
+.m-sub b{display:block;color:var(--gold-2);font-size:13.5px;font-weight:600;padding:10px 4px 4px}
+.drawer .m-cta{width:100%;margin-top:20px}
+.drawer .socials{margin-top:22px;justify-content:center;flex-wrap:wrap}
+.drawer .socials a{background:var(--gold-soft);color:var(--ink)}
+
+.hero{position:relative;min-height:calc(100vh - 128px);min-height:calc(100svh - 128px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,34,40,.95) 0%,rgba(12,34,40,.55) 45%,rgba(12,34,40,.35) 100%)}
+.hero .container{padding:120px 0 70px}
+.hero-logo{height:78px;width:auto;margin-bottom:26px}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(30px,5.4vw,64px);margin:14px 0 18px;max-width:820px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:620px;color:rgba(255,255,255,.82);font-size:clamp(15px,1.6vw,18px)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.city{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.3s var(--ease)}
+.city:hover{background:rgba(201,166,107,.22);border-color:var(--gold);transform:translateY(-4px)}
+.city small{display:block;color:rgba(255,255,255,.65);font-size:13px}
+.city strong{font-size:19px;font-weight:700}
+.city i{font-size:22px;color:var(--gold)}
+
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.about-visual{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;background:var(--ink)}
+.about-visual video{width:100%;height:100%;object-fit:cover;opacity:.9}
+.about-badge{position:absolute;bottom:22px;right:22px;left:22px;background:#fff;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.about-badge i{width:48px;height:48px;border-radius:14px;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center;font-size:24px;flex:none}
+.about-badge strong{color:var(--ink);display:block;font-size:15.5px;line-height:1.5}
+.about-badge span{font-size:13.5px;color:var(--muted)}
+.about-text p{color:var(--muted);font-size:clamp(15px,1.4vw,17px)}
+
+.values{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.values::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(201,166,107,.18);top:-200px;left:-160px;pointer-events:none}
+.values .sec-head h2{color:#fff}
+.values .sec-head p{color:rgba(255,255,255,.65)}
+.v-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;position:relative;z-index:1}
+.v-card{grid-column:span 2;padding:32px 28px;border-radius:var(--r);background:var(--ink-2);border:1px solid rgba(255,255,255,.08);transition:.35s var(--ease)}
+.v-card:nth-child(4),.v-card:nth-child(5){grid-column:span 3}
+.v-card:hover{border-color:rgba(201,166,107,.5);transform:translateY(-6px);background:var(--ink-3)}
+.v-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.v-top i{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(201,166,107,.14);color:var(--gold)}
+.v-top span{font-size:32px;color:rgba(255,255,255,.1);font-weight:700}
+.v-card h3{color:#fff;font-size:21px;margin-bottom:10px}
+.v-card p{color:rgba(255,255,255,.7);font-size:15.5px}
+
+.tabs{display:inline-flex;gap:6px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-bottom:40px;max-width:100%}
+.tab{padding:11px 24px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);transition:.25s;white-space:nowrap}
+.tab.active{background:var(--ink);color:#fff}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.p-card{display:flex;align-items:center;gap:16px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);transition:.3s var(--ease);min-width:0}
+.p-card i.ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center;font-size:25px;transition:.3s}
+.p-card h4{font-size:16.5px;font-weight:600}
+.p-card small{color:var(--muted);font-size:13px}
+.p-card .go{margin-inline-start:auto;color:var(--muted);font-size:20px;transition:.3s}
+.p-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-4px)}
+.p-card:hover i.ic{background:var(--ink);color:var(--gold)}
+.p-card:hover .go{color:var(--gold-2);transform:translateX(-4px)}
+.p-card.soon{background:var(--gold-soft);border-color:transparent}
+.p-cta{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 32px;border-radius:var(--r);background:#fff;border:1px dashed var(--gold)}
+.p-cta h4{font-size:19px}
+.p-cta p{color:var(--muted);font-size:15px}
+
+.partners{background:var(--paper);border-block:1px solid var(--line);--logo-w:210px;--logo-h:120px;--logo-img:82px}
+.marquee{overflow:hidden;direction:ltr;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee+.marquee{margin-top:18px}
+.track{display:flex;gap:18px;width:max-content;animation:scroll var(--dur,90s) linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.marquee:hover .track,.marquee:focus-within .track,.marquee.paused .track{animation-play-state:paused}
+.logo-box{width:var(--logo-w);height:var(--logo-h);flex:none;border-radius:18px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:16px 20px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.logo-box img{max-height:var(--logo-img);max-width:100%;width:auto;height:auto;object-fit:contain}
+.logo-box:hover{border-color:var(--gold);box-shadow:0 14px 30px -18px rgba(12,34,40,.4);transform:translateY(-3px)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq-side{position:sticky;top:110px}
+.faq-side p{color:var(--muted);margin:14px 0 26px}
+.help-card{padding:26px;border-radius:var(--r);background:var(--ink);color:#fff}
+.help-card h4{color:#fff;font-size:18px;margin-bottom:6px}
+.help-card p{color:rgba(255,255,255,.7);font-size:14.5px;margin:0 0 18px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;transition:.3s}
+details[open]{border-color:var(--gold);box-shadow:var(--shadow)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 22px;font-weight:600;font-size:16px;color:var(--ink);line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary .n{width:34px;height:34px;flex:none;border-radius:10px;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center;font-size:14px}
+summary .ti{margin-inline-start:auto;flex:none;transition:.3s;color:var(--muted)}
+details[open] summary .ti{transform:rotate(45deg);color:var(--gold-2)}
+.ans{padding:0 22px 22px;padding-inline-start:70px;color:var(--muted)}
+.area{margin-top:14px}
+.area b{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{padding:5px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--text)}
+
+.contact{background:linear-gradient(180deg,var(--paper) 0 50%,var(--ink) 50% 100%)}
+.c-box{display:grid;grid-template-columns:1fr 1.25fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(12,34,40,.45)}
+.c-info{background:var(--ink-2);color:#fff;padding:48px 42px;position:relative;overflow:hidden}
+.c-info::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(201,166,107,.25);bottom:-140px;left:-120px;pointer-events:none}
+.c-info h2{color:#fff;font-size:clamp(22px,2.6vw,28px);margin:12px 0 10px}
+.c-info>p{color:rgba(255,255,255,.7);margin-bottom:30px}
+.c-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;min-width:0}
+.c-row>div{min-width:0}
+.c-row i{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(201,166,107,.15);color:var(--gold);display:grid;place-items:center;font-size:21px}
+.c-row small{display:block;color:rgba(255,255,255,.55);font-size:13px}
+.c-row a{display:block;direction:ltr;text-align:right;font-weight:500;overflow-wrap:anywhere}
+form{padding:48px 42px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:500;color:var(--ink)}
+.field input,.field textarea{font:inherit;font-size:16px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);transition:.25s;color:var(--text);width:100%}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(201,166,107,.18)}
+.f-msg{margin-top:14px;font-size:14px;color:var(--gold-2);min-height:22px}
+
+.footer{background:var(--ink);color:rgba(255,255,255,.7);padding-top:90px}
+.f-grid-main{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.2fr;gap:48px;padding-bottom:60px}
+.footer img.flogo{height:58px;width:auto;margin-bottom:20px}
+.footer p{font-size:14.5px}
+.footer h4{color:#fff;font-size:16px;margin-bottom:20px}
+.f-links a{display:block;padding:5px 0;font-size:14.5px;transition:.2s}
+.f-links a:hover{color:var(--gold);padding-inline-start:6px}
+.f-contact li{display:flex;gap:10px;margin-bottom:12px;font-size:14.5px;min-width:0}
+.f-contact i{color:var(--gold);font-size:18px;margin-top:3px;flex:none}
+.f-contact a{direction:ltr;overflow-wrap:anywhere}
+.news{display:flex;margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px}
+.news input{flex:1;min-width:0;background:none;border:0;padding:0 16px;color:#fff;font:inherit;font-size:16px}
+.news input::placeholder{color:rgba(255,255,255,.5)}
+.news input:focus{outline:none}
+.news button{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gold);color:var(--ink);font-size:20px;display:grid;place-items:center}
+.footer .socials{margin-top:22px;flex-wrap:wrap}
+.footer .socials a{background:rgba(255,255,255,.06)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;padding-bottom:max(22px,env(safe-area-inset-bottom));font-size:13.5px;text-align:center}
+
+.wa{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+
+@media (min-width:1600px){
+  .container{width:min(1360px,90%)}
+  body{font-size:17px}
+  .partners{--logo-w:230px;--logo-h:130px;--logo-img:90px}
+}
+@media (max-width:1240px){
+  .nav>li>a,.nav>li>button{padding:10px 9px;font-size:14.5px}
+  .nav-cta{padding:12px 18px}
+  .logo img{height:46px}
+  .about{gap:48px}
+}
+@media (max-width:1080px){
+  :root{--sec:90px}
+  .nav,.nav-cta{display:none}
+  .burger{display:grid}
+  .about{grid-template-columns:1fr}
+  .about-visual{aspect-ratio:16/10}
+  .faq-wrap{grid-template-columns:1fr;gap:40px}
+  .faq-side{position:static}
+  .c-box{grid-template-columns:1fr}
+  .v-grid{grid-template-columns:repeat(2,1fr)}
+  .v-card,.v-card:nth-child(4){grid-column:auto}
+  .v-card:nth-child(5){grid-column:1/-1}
+  .f-grid-main{grid-template-columns:1fr 1fr;gap:40px}
+  .partners{--logo-w:190px;--logo-h:110px;--logo-img:74px}
+}
+@media (max-width:760px){
+  :root{--sec:72px}
+  .sec-head{margin-bottom:36px}
+  .topbar .container{min-height:50px;gap:10px}
+  .topbar .info{gap:6px}
+  .topbar .info .hours,.topbar .info .txt{display:none}
+  .topbar .info a{width:34px;height:34px;justify-content:center;border-radius:50%;background:rgba(201,166,107,.15)}
+  .topbar .info a i{font-size:17px}
+  .topbar .info a:hover{background:var(--gold)}
+  .topbar .info a:hover i{color:var(--ink)}
+  .topbar .socials{gap:2px}
+  .header .container,.header.scrolled .container{height:68px}
+  .logo img{height:40px}
+  .hero{min-height:auto}
+  .hero .container{padding:90px 0 44px}
+  .hero-logo{height:58px;margin-bottom:18px}
+  .hero-actions{margin-top:26px}
+  .cities{grid-template-columns:1fr;gap:10px;margin-top:40px}
+  .city{padding:16px 18px}
+  .about-visual{aspect-ratio:4/3.4;border-radius:22px}
+  .about-badge{bottom:14px;right:14px;left:14px;padding:14px;gap:12px}
+  .about-badge i{width:42px;height:42px;font-size:21px}
+  .about-badge strong{font-size:14px}
+  .about-badge span{font-size:12.5px}
+  .v-grid{grid-template-columns:1fr;gap:14px}
+  .v-card,.v-card:nth-child(4),.v-card:nth-child(5){grid-column:auto}
+  .v-card{padding:26px 22px}
+  .tabs{display:flex;overflow-x:auto;border-radius:16px;scrollbar-width:none;margin-bottom:28px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1;padding:10px 18px}
+  .p-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .p-card{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
+  .p-card .go{display:none}
+  .p-cta{padding:22px;flex-direction:column;align-items:stretch;text-align:center}
+  .partners{--logo-w:150px;--logo-h:90px;--logo-img:58px}
+  .track{gap:12px}
+  .marquee+.marquee{margin-top:12px}
+  .logo-box{border-radius:14px;padding:12px 14px}
+  summary{padding:16px;font-size:15px;gap:12px}
+  .ans{padding:0 16px 18px;font-size:15px}
+  .contact{background:linear-gradient(180deg,var(--paper) 0 30%,var(--ink) 30% 100%)}
+  .c-box{border-radius:22px}
+  .c-info,form{padding:30px 22px}
+  .f-grid{grid-template-columns:1fr}
+  form .btn{width:100%}
+  .footer{padding-top:64px}
+  .f-grid-main{grid-template-columns:1fr;gap:34px;padding-bottom:40px}
+  .wa{width:52px;height:52px;font-size:28px;left:16px}
+}
+@media (max-width:480px){
+  .hero-actions .btn{flex:1}
+  .p-grid{grid-template-columns:1fr}
+  .p-card{flex-direction:row;align-items:center}
+  .p-card .go{display:block}
+}
+@media (max-width:370px){
+  .topbar .socials a{width:28px;height:28px;font-size:15px}
+  .topbar .info a{width:30px;height:30px}
+  .partners{--logo-w:130px;--logo-h:80px;--logo-img:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="info">
+      <a href="tel:+966553807755" aria-label="اتصل بنا"><i class="ti ti-phone"></i><span class="txt">+966 55 380 7755</span></a>
+      <a href="mailto:ruyamarketing@gmail.com" aria-label="راسلنا بالبريد"><i class="ti ti-mail"></i><span class="txt">ruyamarketing@gmail.com</span></a>
+      <span class="hours"><i class="ti ti-clock"></i> السبت – الخميس | ١٢م – ٩م</span>
+    </div>
+    <div class="socials">
+      <a href="https://youtube.com/@Ruyamarketing" target="_blank" aria-label="يوتيوب"><i class="ti ti-brand-youtube"></i></a>
+      <a href="https://www.linkedin.com/feed/" target="_blank" aria-label="لينكدإن"><i class="ti ti-brand-linkedin"></i></a>
+      <a href="https://www.facebook.com/ruyamarketing221" target="_blank" aria-label="فيسبوك"><i class="ti ti-brand-facebook"></i></a>
+      <a href="https://twitter.com/ruyamarketing" target="_blank" aria-label="إكس"><i class="ti ti-brand-x"></i></a>
+      <a href="https://instagram.com/ruyamarketing" target="_blank" aria-label="إنستغرام"><i class="ti ti-brand-instagram"></i></a>
+      <a href="https://t.snapchat.com/DUFCcV4D" target="_blank" aria-label="سناب شات"><i class="ti ti-brand-snapchat"></i></a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="https://ruya.com.sa" class="logo"><img src="https://ruya.com.sa/img/logo-3.png" alt="شركة رؤية التسويق العقاري"></a>
+    <ul class="nav">
+      <li><a href="https://ruya.com.sa?p=" class="active">الرئيسية</a></li>
+      <li>
+        <button>عن رؤية <i class="ti ti-chevron-down"></i></button>
+        <div class="dropdown">
+          <a href="https://ruya.com.sa?p=40&i=22">نبذة</a>
+          <a href="https://ruya.com.sa?p=40&i=23">رسالة</a>
+          <a href="https://ruya.com.sa?p=40&i=24">الرؤية</a>
+          <a href="https://ruya.com.sa?p=40&i=25">قيمنا</a>
+          <a href="https://ruya.com.sa?p=4&i=27">طموحنا</a>
+          <a href="https://ruya.com.sa?p=40&i=30">الهيكل التنظيمي</a>
+          <a href="https://ruya.com.sa?p=40&i=36">أهدافنا</a>
+        </div>
+      </li>
+      <li>
+        <button>المشاريع <i class="ti ti-chevron-down"></i></button>
+        <div class="dropdown mega">
+          <div>
+            <h5>الرياض</h5>
+            <div class="cols">
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=17">عمائر</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=19">معارض للإيجار</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=22">أدوار للإيجار</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=24">قصر</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=25">تاون هاوس</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=27">منتجع</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=12">شقق للبيع</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=10">مكاتب</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=18">جايينكم قريب ..</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=15">فلل للبيع</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=13">أدوار للبيع</a>
+              <a href="https://ruya.com.sa?p=20&i=1&tyi=14">وحدات الإيجار</a>
+            </div>
+          </div>
+          <div>
+            <h5>جدة</h5>
+            <a href="https://ruya.com.sa?p=20&i=4&tyi=19">معارض للإيجار</a>
+            <a href="https://ruya.com.sa?p=20&i=4&tyi=12">شقق للبيع</a>
+          </div>
+          <div>
+            <h5>المدينة المنورة</h5>
+            <a href="https://ruya.com.sa?p=20&i=2&tyi=12">شقق للبيع</a>
+            <a href="https://ruya.com.sa?p=20&i=2&tyi=16">أراضي للبيع</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="https://ruya.com.sa?p=18">الصيانة والتشغيل</a></li>
+      <li><a href="https://ruya.com.sa?p=40&i=29">خدماتنا</a></li>
+      <li><a href="https://ruya.com.sa?p=40&i=32">اتصل بنا</a></li>
+    </ul>
+    <a href="https://ruya.com.sa?p=22" class="btn btn-ink nav-cta"><i class="ti ti-building-plus"></i> إدراج المشاريع</a>
+    <button class="burger" id="burger" aria-label="القائمة"><i class="ti ti-menu-2"></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="shade" data-close></div>
+  <aside class="panel">
+    <div class="drawer-top">
+      <img src="https://ruya.com.sa/img/logo.png" alt="رؤية">
+      <button data-close aria-label="إغلاق"><i class="ti ti-x"></i></button>
+    </div>
+    <ul class="m-nav">
+      <li><a href="https://ruya.com.sa?p=">الرئيسية</a></li>
+      <li>
+        <button data-sub>عن رؤية <i class="ti ti-chevron-down"></i></button>
+        <div class="m-sub">
+          <a href="https://ruya.com.sa?p=40&i=22">نبذة</a><a href="https://ruya.com.sa?p=40&i=23">رسالة</a><a href="https://ruya.com.sa?p=40&i=24">الرؤية</a><a href="https://ruya.com.sa?p=40&i=25">قيمنا</a><a href="https://ruya.com.sa?p=4&i=27">طموحنا</a><a href="https://ruya.com.sa?p=40&i=30">الهيكل التنظيمي</a><a href="https://ruya.com.sa?p=40&i=36">أهدافنا</a>
+        </div>
+      </li>
+      <li>
+        <button data-sub>المشاريع <i class="ti ti-chevron-down"></i></button>
+        <div class="m-sub">
+          <b>الرياض</b>
+          <a href="https://ruya.com.sa?p=20&i=1&tyi=17">عمائر</a><a href="https://ruya.com.sa?p=20&i=1&tyi=19">معارض للإيجار</a><a href="https://ruya.com.sa?p=20&i=1&tyi=22">أدوار للإيجار</a><a href="https://ruya.com.sa?p=20&i=1&tyi=24">قصر</a><a href="https://ruya.com.sa?p=20&i=1&tyi=25">تاون هاوس</a><a href="https://ruya.com.sa?p=20&i=1&tyi=27">منتجع</a><a href="https://ruya.com.sa?p=20&i=1&tyi=12">شقق للبيع</a><a href="https://ruya.com.sa?p=20&i=1&tyi=10">مكاتب</a><a href="https://ruya.com.sa?p=20&i=1&tyi=18">جايينكم قريب ..</a><a href="https://ruya.com.sa?p=20&i=1&tyi=15">فلل للبيع</a><a href="https://ruya.com.sa?p=20&i=1&tyi=13">أدوار للبيع</a><a href="https://ruya.com.sa?p=20&i=1&tyi=14">وحدات الإيجار</a>
+          <b>جدة</b>
+          <a href="https://ruya.com.sa?p=20&i=4&tyi=19">معارض للإيجار</a><a href="https://ruya.com.sa?p=20&i=4&tyi=12">شقق للبيع</a>
+          <b>المدينة المنورة</b>
+          <a href="https://ruya.com.sa?p=20&i=2&tyi=12">شقق للبيع</a><a href="https://ruya.com.sa?p=20&i=2&tyi=16">أراضي للبيع</a>
+        </div>
+      </li>
+      <li><a href="https://ruya.com.sa?p=18">الصيانة والتشغيل</a></li>
+      <li><a href="https://ruya.com.sa?p=40&i=29">خدماتنا</a></li>
+      <li><a href="https://ruya.com.sa?p=40&i=32">اتصل بنا</a></li>
+    </ul>
+    <a href="https://ruya.com.sa?p=22" class="btn btn-ink m-cta"><i class="ti ti-building-plus"></i> إدراج المشاريع</a>
+    <div class="socials">
+      <a href="https://www.facebook.com/ruyamarketing221" target="_blank" aria-label="فيسبوك"><i class="ti ti-brand-facebook"></i></a>
+      <a href="https://twitter.com/ruyamarketing" target="_blank" aria-label="إكس"><i class="ti ti-brand-x"></i></a>
+      <a href="https://youtube.com/@Ruyamarketing" target="_blank" aria-label="يوتيوب"><i class="ti ti-brand-youtube"></i></a>
+      <a href="https://instagram.com/ruyamarketing" target="_blank" aria-label="إنستغرام"><i class="ti ti-brand-instagram"></i></a>
+      <a href="https://t.snapchat.com/DUFCcV4D" target="_blank" aria-label="سناب شات"><i class="ti ti-brand-snapchat"></i></a>
+      <a href="https://www.tiktok.com/@ruyamarketing" target="_blank" aria-label="تيك توك"><i class="ti ti-brand-tiktok"></i></a>
+    </div>
+  </aside>
+</div>
+
+<section class="hero">
+  <video autoplay muted loop playsinline preload="metadata">
+    <source src="https://ruya.com.sa/media/51.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <img class="hero-logo reveal" src="https://ruya.com.sa/img/logo-2.png" alt="رؤية">
+    <span class="eyebrow reveal">شركاء في تحقيق رؤية ٢٠٣٠</span>
+    <h1 class="reveal">شركة <span>رؤية</span> التسويق العقاري</h1>
+    <p class="reveal">الارتقاء بأساليب التطوير والاستثمار العقاري وإيجاد مشاريع عقارية متميزة وجذابة لتلبية احتياجات عملائنا وتوفير الحلول المثالية.</p>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-gold">تصفّح المشاريع <i class="ti ti-arrow-left"></i></a>
+      <a href="#contact" class="btn btn-ghost"><i class="ti ti-phone-call"></i> تواصل معنا</a>
+    </div>
+    <div class="cities reveal">
+      <a href="#projects" class="city" data-city="riyadh"><div><small>مشاريعنا في</small><strong>الرياض</strong></div><i class="ti ti-arrow-up-left"></i></a>
+      <a href="#projects" class="city" data-city="jeddah"><div><small>مشاريعنا في</small><strong>جدة</strong></div><i class="ti ti-arrow-up-left"></i></a>
+      <a href="#projects" class="city" data-city="madinah"><div><small>مشاريعنا في</small><strong>المدينة المنورة</strong></div><i class="ti ti-arrow-up-left"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container about">
+    <div class="about-visual reveal">
+      <video autoplay muted loop playsinline preload="metadata"><source src="https://ruya.com.sa/media/51.mp4" type="video/mp4"></video>
+      <div class="about-badge">
+        <i class="ti ti-building-bank"></i>
+        <div><strong>شراكات مع البنوك وشركات التمويل</strong><span>بالتعاون مع وزارة الإسكان</span></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">عن رؤية</span>
+      <h2 class="h2">وحدات سكنية عالية الجودة، جاهزة للتملك</h2>
+      <p>نهتم في شركة رؤية التسويق العقاري بإثبات دورنا الفعال وحرصنا على تقديم تسهيلات تساهم في تحقيق الرؤية ٢٠٣٠، بداية من اهتمامنا باختيار احتياجات المواطن السعودي بتوفير وحدات سكنية عالية الجودة وجاهزة للتملك بأسعار تنافسية تتوفر فيها مساحات واسعة مع أفضل أساليب الراحة والأمان. وعملنا أيضاً على تقوية العلاقات مع البنوك وشركات التمويل العقاري وبالتعاون مع وزارة الإسكان لإتاحة فرص التملك العقاري للمواطن السعودي بما يتناسب مع متوسط دخله السنوي.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec values">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">قيمنا</span>
+      <h2>المبادئ التي نبني عليها كل مشروع</h2>
+      <p>قيم راسخة تشكّل سلوكنا في بيئة العمل وفي علاقتنا مع عملائنا ومساهمينا.</p>
+    </div>
+    <div class="v-grid">
+      <article class="v-card reveal"><div class="v-top"><i class="ti ti-shield-check"></i><span>٠١</span></div><h3>المصداقية</h3><p>تلبية أعلى معايير السلوك المهني بما يشمل الوضوح والصدق والالتزام.</p></article>
+      <article class="v-card reveal"><div class="v-top"><i class="ti ti-target-arrow"></i><span>٠٢</span></div><h3>رسالة العمل</h3><p>الارتقاء بأساليب التطوير والاستثمار العقاري وإيجاد مشاريع عقارية متميزة وجذابة لتلبية احتياجات عملائنا وتوفير الحلول المثالية.</p></article>
+      <article class="v-card reveal"><div class="v-top"><i class="ti ti-users-group"></i><span>٠٣</span></div><h3>ثقافة الشركة</h3><p>تقوم شركة رؤية التسويق العقاري على المفاهيم الأخلاقية التي تشكّل سلوك كل فرد في بيئة العمل، وكذلك في صنع القرار وتقييم الأداء والتواصل مع علاقاتنا مع مساهمينا.</p></article>
+      <article class="v-card reveal"><div class="v-top"><i class="ti ti-bolt"></i><span>٠٤</span></div><h3>الفعالية والبساطة</h3><p>نحن شركة طموحة، نتخذ نهجاً إيجابياً ونتحلى بالحزم والسرعة في الأداء، كما أننا نتحلى بالأمانة وعدم التعقيد مما يسهّل التعامل معنا.</p></article>
+      <article class="v-card reveal"><div class="v-top"><i class="ti ti-bulb"></i><span>٠٥</span></div><h3>الابتكار</h3><p>يحظى الابتكار باهتمام واسع في الاستراتيجية التي نلتزم بها، ولهذا فإن شركة رؤية التسويق العقاري التزمت بروح وتحسين العمليات والإجراءات وتطبيق الأفكار المتميزة.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">المشاريع</span>
+      <h2>اكتشف مشاريعنا حسب المدينة</h2>
+      <p>وحدات سكنية وتجارية للبيع والإيجار في الرياض وجدة والمدينة المنورة.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" data-tab="riyadh">الرياض</button>
+      <button class="tab" data-tab="jeddah">جدة</button>
+      <button class="tab" data-tab="madinah">المدينة المنورة</button>
+    </div>
+
+    <div class="p-grid" data-panel="riyadh">
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=17"><i class="ti ti-building ic"></i><div><h4>عمائر</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=19"><i class="ti ti-building-store ic"></i><div><h4>معارض للإيجار</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=22"><i class="ti ti-stairs ic"></i><div><h4>أدوار للإيجار</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=24"><i class="ti ti-building-castle ic"></i><div><h4>قصر</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=25"><i class="ti ti-home-2 ic"></i><div><h4>تاون هاوس</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=27"><i class="ti ti-pool ic"></i><div><h4>منتجع</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=12"><i class="ti ti-building-skyscraper ic"></i><div><h4>شقق للبيع</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=10"><i class="ti ti-briefcase ic"></i><div><h4>مكاتب</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=15"><i class="ti ti-home ic"></i><div><h4>فلل للبيع</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=13"><i class="ti ti-stairs-up ic"></i><div><h4>أدوار للبيع</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=1&tyi=14"><i class="ti ti-key ic"></i><div><h4>وحدات الإيجار</h4><small>الرياض</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card soon" href="https://ruya.com.sa?p=20&i=1&tyi=18"><i class="ti ti-sparkles ic"></i><div><h4>جايينكم قريب ..</h4><small>مشاريع قادمة</small></div><i class="ti ti-arrow-left go"></i></a>
+    </div>
+    <div class="p-grid" data-panel="jeddah" hidden>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=4&tyi=19"><i class="ti ti-building-store ic"></i><div><h4>معارض للإيجار</h4><small>جدة</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=4&tyi=12"><i class="ti ti-building-skyscraper ic"></i><div><h4>شقق للبيع</h4><small>جدة</small></div><i class="ti ti-arrow-left go"></i></a>
+    </div>
+    <div class="p-grid" data-panel="madinah" hidden>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=2&tyi=12"><i class="ti ti-building-skyscraper ic"></i><div><h4>شقق للبيع</h4><small>المدينة المنورة</small></div><i class="ti ti-arrow-left go"></i></a>
+      <a class="p-card" href="https://ruya.com.sa?p=20&i=2&tyi=16"><i class="ti ti-map-2 ic"></i><div><h4>أراضي للبيع</h4><small>المدينة المنورة</small></div><i class="ti ti-arrow-left go"></i></a>
+    </div>
+
+    <div class="p-cta reveal">
+      <div><h4>لديك مشروع عقاري؟</h4><p>أدرج مشروعك معنا ودعنا نتولّى تسويقه.</p></div>
+      <a href="https://ruya.com.sa?p=22" class="btn btn-ink"><i class="ti ti-building-plus"></i> إدراج المشاريع</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec partners">
+  <div class="container">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">شركاء النجاح</span>
+      <h2>شركاؤنا من البنوك والمطورين وجهات التمويل</h2>
+    </div>
+  </div>
+  <div class="marquee"><div class="track" id="row1"></div></div>
+  <div class="marquee rev"><div class="track" id="row2"></div></div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="container faq-wrap">
+    <div class="faq-side reveal">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2 class="h2">كل ما تحتاج معرفته قبل الحجز</h2>
+      <p>إجابات سريعة عن الحجز وطرق الدفع وأماكن الشقق المتاحة.</p>
+      <div class="help-card">
+        <h4>لم تجد إجابتك؟</h4>
+        <p>تواصل مع قسم المبيعات مباشرة وسنساعدك في اختيار العقار المناسب.</p>
+        <a href="https://api.whatsapp.com/send?phone=966533352196" target="_blank" class="btn btn-gold"><i class="ti ti-brand-whatsapp"></i> راسلنا واتساب</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <details open><summary><span class="n">١</span>كيف أحجز عقار؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">عن طريق «احجز عقارك» في الموقع الإلكتروني – والتواصل الاجتماعي – خدمة العملاء.</div></details>
+
+      <details><summary><span class="n">٢</span>ما هي طريقة الدفع المتاحة؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">البنك – الكاش.</div></details>
+
+      <details><summary><span class="n">٣</span>أين أجد الشقق المتاحة في الرياض؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">
+          <div class="area"><b>شمال الرياض (تمليك)</b><div class="chips"><span>حي النرجس</span><span>حي العارض</span><span>حي الملقا</span><span>حي الياسمين</span><span>حي القيروان</span><span>حي حطين</span><span>حي التعاون</span><span>حي الملك فيصل</span><span>حي الدرعية</span><span>حي الازدهار</span></div></div>
+          <div class="area"><b>شرق الرياض (تمليك)</b><div class="chips"><span>حي إشبيليا</span><span>حي القادسية</span><span>حي الملك فيصل</span><span>حي المنار</span><span>حي القرطبة</span></div></div>
+          <div class="area"><b>شمال الرياض (تأجير)</b><div class="chips"><span>حي الرحمانية</span><span>حي الصحافة</span><span>حي العارض</span><span>حي القيروان</span><span>حي الملقا</span><span>حي الندى</span><span>حي النرجس</span><span>حي سدرة</span><span>حي حطين</span><span>حي الياسمين</span></div></div>
+          <div class="area"><b>غرب الرياض (تأجير)</b><div class="chips"><span>حي الهدا</span><span>العمارية</span></div></div>
+          <div class="area"><b>شرق الرياض (تأجير)</b><div class="chips"><span>حي إشبيليا</span><span>حي القادسية</span><span>حي الملك فيصل</span><span>حي الشهداء</span><span>حي الروضة</span><span>حي الرمال</span><span>حي الأندلس</span></div></div>
+        </div></details>
+
+      <details><summary><span class="n">٤</span>أين أجد الشقق المتاحة في منطقة المدينة؟<i class="ti ti-plus"></i></summary>
+        <div class="ans"><div class="chips"><span>مخطط القصر</span><span>مخطط مروج السلطان</span><span>حي طيبة</span><span>حي الرانوناء</span></div></div></details>
+
+      <details><summary><span class="n">٥</span>أين أجد الشقق المتاحة في منطقة جدة؟<i class="ti ti-plus"></i></summary>
+        <div class="ans"><div class="chips"><span>حي النزهة</span><span>حي الريان</span></div></div></details>
+
+      <details><summary><span class="n">٦</span>كيف يمكنني الاستفسار عن عقار؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">يتم عن طريق أرقام التواصل لقسم المبيعات.</div></details>
+
+      <details><summary><span class="n">٧</span>كيف يمكنني البحث عن عقار؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">عن طريق حسابات التواصل الاجتماعي والموقع الإلكتروني وأرقام التواصل.</div></details>
+
+      <details><summary><span class="n">٨</span>كيف يمكنني البحث عن عقار في الخارطة؟<i class="ti ti-plus"></i></summary>
+        <div class="ans">يمكنك البحث عن عقار على الخارطة عن طريق تطبيق قوقل ماب وكتابة اسم (شركة رؤية التسويق العقاري).</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="container">
+    <div class="c-box reveal">
+      <div class="c-info">
+        <span class="eyebrow" style="color:var(--gold)">تواصل معنا</span>
+        <h2>نسعد بتلقي آرائكم واستفساراتكم</h2>
+        <p>خلال أوقات العمل من السبت إلى الخميس من الساعة ١٢م حتى ٩م.</p>
+        <div class="c-row"><i class="ti ti-phone"></i><div><small>أرقام التواصل</small><a href="tel:+966553807755">+966 (0) 55 380 7755</a><a href="tel:+966554307755">+966 (0) 55 430 7755</a><a href="tel:+966554507755">+966 (0) 55 450 7755</a></div></div>
+        <div class="c-row"><i class="ti ti-mail"></i><div><small>البريد الإلكتروني</small><a href="mailto:ruyamarketing@gmail.com">ruyamarketing@gmail.com</a></div></div>
+        <div class="c-row"><i class="ti ti-map-pin"></i><div><small>العنوان</small><a href="https://maps.app.goo.gl/ABxXh3HT45HL4ZvX6" target="_blank" style="direction:rtl">حي العارض، الرياض، السعودية</a></div></div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="f-grid">
+          <div class="field"><label for="name">الاسم</label><input id="name" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div>
+          <div class="field"><label for="phone">رقم الجوال</label><input id="phone" name="phone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" required></div>
+          <div class="field full"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+          <div class="field full"><label for="msg">رسالتك</label><textarea id="msg" name="message" placeholder="اكتب استفسارك أو رأيك هنا" required></textarea></div>
+        </div>
+        <button class="btn btn-gold" type="submit" style="margin-top:20px">إرسال <i class="ti ti-send"></i></button>
+        <p class="f-msg" id="fMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid-main">
+      <div>
+        <img class="flogo" src="https://ruya.com.sa/img/logo5.png" alt="رؤية">
+        <p>نهتم في شركة رؤية التسويق العقاري بإثبات دورنا الفعال وحرصنا على تقديم تسهيلات تساهم في تحقيق الرؤية ٢٠٣٠، بتوفير وحدات سكنية عالية الجودة وجاهزة للتملك بأسعار تنافسية.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/ruyamarketing221" target="_blank" aria-label="فيسبوك"><i class="ti ti-brand-facebook"></i></a>
+          <a href="https://twitter.com/ruyamarketing" target="_blank" aria-label="إكس"><i class="ti ti-brand-x"></i></a>
+          <a href="https://instagram.com/ruyamarketing" target="_blank" aria-label="إنستغرام"><i class="ti ti-brand-instagram"></i></a>
+          <a href="https://youtube.com/@Ruyamarketing" target="_blank" aria-label="يوتيوب"><i class="ti ti-brand-youtube"></i></a>
+          <a href="https://t.snapchat.com/DUFCcV4D" target="_blank" aria-label="سناب شات"><i class="ti ti-brand-snapchat"></i></a>
+          <a href="https://www.linkedin.com/feed/" target="_blank" aria-label="لينكدإن"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="https://www.tiktok.com/@ruyamarketing" target="_blank" aria-label="تيك توك"><i class="ti ti-brand-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <nav class="f-links">
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a href="#">السياسة والأحكام</a>
+          <a href="#projects">المشاريع الجديدة</a>
+          <a href="#">نصائح عقارية</a>
+          <a href="#">آراء العملاء</a>
+        </nav>
+      </div>
+      <div>
+        <h4>للتواصل والاستفسار</h4>
+        <ul class="f-contact">
+          <li><i class="ti ti-phone"></i><div><a href="tel:+966553807755">+966(0)553807755</a><br><a href="tel:+966554307755">+966(0)554307755</a><br><a href="tel:+966554507755">+966(0)554507755</a></div></li>
+          <li><i class="ti ti-mail"></i><a href="mailto:ruyamarketing@gmail.com">ruyamarketing@gmail.com</a></li>
+          <li><i class="ti ti-map-pin"></i><a href="https://maps.app.goo.gl/ABxXh3HT45HL4ZvX6" target="_blank" style="direction:rtl">حي العارض، الرياض، السعودية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>النشرة الإخبارية</h4>
+        <p>اشترك هنا للحصول على جديد المشاريع والعروض والتحديثات التي يتم تسليمها مباشرة إلى صندوق الوارد الخاص بك.</p>
+        <form class="news" id="newsForm">
+          <input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">
+          <button aria-label="اشتراك"><i class="ti ti-arrow-left"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom"><span id="year">٢٠٢٣</span> © جميع الحقوق محفوظة – شركة رؤية التسويق العقاري</div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=966533352196" target="_blank" aria-label="واتساب"><i class="ti ti-brand-whatsapp"></i></a>
+
+<script>
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+const drawer=document.getElementById('drawer');
+const closeDrawer=()=>{drawer.classList.remove('open');document.body.style.overflow=''};
+document.getElementById('burger').onclick=()=>{drawer.classList.add('open');document.body.style.overflow='hidden'};
+drawer.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeDrawer);
+drawer.querySelectorAll('.m-nav a').forEach(a=>a.addEventListener('click',closeDrawer));
+drawer.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.nextElementSibling.classList.toggle('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+matchMedia('(min-width:1081px)').addEventListener('change',e=>{if(e.matches)closeDrawer()});
+
+const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('[data-panel]');
+function showCity(c){tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===c));panels.forEach(p=>p.hidden=p.dataset.panel!==c)}
+tabs.forEach(t=>t.onclick=()=>showCity(t.dataset.tab));
+document.querySelectorAll('.city').forEach(a=>a.addEventListener('click',()=>showCity(a.dataset.city)));
+
+const A='https://ruya.com.sa/upda/2.89.163.163x68165x',B='https://ruya.com.sa/upda/51.39.229.165x68234x';
+const links={'2vucitrgan':'https://www.bankalbilad.com','3avmoiwh27':'https://www.alinma.com','t2ywj1fkmu':'https://www.alfransi.com.sa','ays0q9v8ng':'https://www.alrajhibank.com.sa','x7ho93a6l5':'https://www.alahli.com','zh90ice7kr':'https://www.riyadbank.com','2l87d3bnpg':'https://www.sab.com/ar/'};
+const r1='jd0uqeyg3s b5jx2l0ceh t72do9wc5j trnxu0sz9m dxgzybijoe p9wgz5r3tu z6s93wv5fd dpi0w79tcf sg26c4u8fh gqa4lcmx8u 5t9kvgdh7p n90ogrtis7 2vucitrgan 3avmoiwh27 t2ywj1fkmu ays0q9v8ng x7ho93a6l5 zh90ice7kr ozaw74u2mb 4s0rqg9yxv hg0lzdv49q q5aw791ovf lewcfp42sa pgn2u38ks0 mjupnfkbo5 f8aqjpsb0t 2l87d3bnpg m8r5knbh3w'.split(' ').map(c=>({src:A+c+'.png',href:links[c]}));
+const r2='kmstain6vz ue1gcvjf64 al4ktn72po 0f8pqeob5r 120gj8bo7q hzpjga0n64 mlsqr2d4bf xg82fymd95 y2d4m5ncjv tkj85e31ci u5oqzkcwhn kwj5mf9auq adkvm395bz 4dojitfyru bceorxlagf d69gcuv3yh x6dig40y5l wm042dxtif 9nfbsoq58h 5feyc90jui 1nmglck2d0 e8j6tfwl0s 9627mnwj5l veczky47bl bv386j4u1n uv6dgeqi48 nezif5ab8x f7iugcober tqbygi84z7 4cfvmngtwz grci3ovhdw lwda7nm06y zbateg8f0q suwxo4egrq cw3mnu6otj g5ap09rj3c hc9t41xu28 6pswiybhd3 mj41abwgpz 6pjvo32lgu al4vxw31si x42g3f8j75 4o3b9yf8ec'.split(' ').map(c=>({src:B+c+'.png'}));
+r2.push({src:'https://ruya.com.sa/upda/51.39.231.115x68234xx8om056aqk.png'});
+const row1=[...r1].sort((a,b)=>(b.href?1:0)-(a.href?1:0));
+function fill(id,list){
+  const el=document.getElementById(id);
+  const html=list.map(l=>{
+    const img=`<img src="${l.src}" alt="شريك" loading="lazy" decoding="async">`;
+    return l.href?`<a class="logo-box" href="${l.href}" target="_blank" rel="noopener">${img}</a>`:`<div class="logo-box">${img}</div>`;
+  }).join('');
+  el.innerHTML=html+html;
+  el.style.setProperty('--dur',(list.length*3.2)+'s');
+}
+fill('row1',row1);fill('row2',r2);
+document.querySelectorAll('.marquee').forEach(m=>{
+  m.addEventListener('touchstart',()=>m.classList.add('paused'),{passive:true});
+  m.addEventListener('touchend',()=>setTimeout(()=>m.classList.remove('paused'),1500),{passive:true});
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('year').textContent=new Date().getFullYear().toLocaleString('ar-SA',{useGrouping:false});
+
+const form=document.getElementById('contactForm'),fMsg=document.getElementById('fMsg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=[...form.querySelectorAll('[required]')].find(f=>!f.value.trim());
+  if(bad){fMsg.style.color='#c0392b';fMsg.textContent='يرجى تعبئة الحقول المطلوبة.';bad.focus();return}
+  fMsg.style.color='';fMsg.textContent='شكراً لتواصلك، سنرد عليك في أقرب وقت.';form.reset();
+});
+
+document.getElementById('newsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const i=e.target.querySelector('input');
+  if(!i.value.trim()||!i.checkValidity()){i.value='';i.placeholder='أدخل بريداً إلكترونياً صحيحاً';i.focus();return}
+  i.value='';i.placeholder='تم الاشتراك، شكراً لك';
+});
+</script>
+</body>
+</html>
